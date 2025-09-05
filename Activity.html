@@ -1,0 +1,136 @@
+<html>
+
+<head>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+<style>
+
+.container{
+
+margin-top: 100px;
+
+text-align: center;
+
+color: white;
+
+font-family: 'Courier New', Courier, monospace;
+
+background-color: #1e53a8;
+
+border-radius: 20px;
+
+box-shadow: 10px 10px 10px 10px #000000;
+
+}
+.row{
+    margin: 10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Grade Calculator</h1>
+
+<div class="panel">
+
+<div class="row">
+
+<h2 class="col">Bio marks</h2>
+
+<input class="col-4" type="number" id="bio" placeholder="Enter your bio marks" />
+
+</div>
+
+</div>
+
+<div class="row">
+
+<h2 class="col">Math marks</h2>
+
+<input class="col-4" type="number" id="math" placeholder="Enter your math marks" />
+
+</div>
+
+
+<div class="row">
+
+<h2 class="col">Chem marks</h2>
+
+<input class="col-4" type="number" id="chem" placeholder="Enter your chem marks" />
+
+</div>
+
+
+<div class="row">
+
+<h2 class="col">CS marks</h2>
+
+<input class="col-4" type="number" id="cs" placeholder="Enter your CS marks" />
+
+</div>
+
+
+<button class="btn btn-danger" onclick="calculate()">Calculate</button>
+
+<div class="row">
+
+<h2 class="col">Total</h2>
+
+<h2 class="col" id="total">0</h2>
+
+</div>
+
+<div class="row">
+
+<h2 class="col">Percentage</h2>
+
+<h2 class="col" id="per">0 %</h2>
+
+</div>
+
+<div class="row">
+
+<h2 class="col">Grade</h2>
+
+<h2 class="col" id="grade">--</h2>
+
+</div>
+
+</div>
+
+<script>
+function calculate(){
+    let bio = Number(document.getElementById("bio").value);
+    let math = Number(document.getElementById("math").value);
+    let chem = Number(document.getElementById("chem").value);
+    let cs = Number(document.getElementById("cs").value);
+    let total = bio+math+chem+cs;
+    let per = (total/400)*100;
+    document.getElementById("total").innerHTML=total;
+    document.getElementById("per").innerHTML=per+"%";
+    if(per>=90 && per<=100){
+        document.getElementById("grade").innerHTML="A";
+    }else if(per>=80 && per<90){
+        document.getElementById("grade").innerHTML="B";
+    }else if(per>=70 && per<80){
+        document.getElementById("grade").innerHTML="C";
+    }else if(per>=60 && per<70){
+        document.getElementById("grade").innerHTML="D";
+    }else{
+        document.getElementById("grade").innerHTML="F";
+}
+}
+
+
+
+</script>
+
+</body>
+
+</html>
